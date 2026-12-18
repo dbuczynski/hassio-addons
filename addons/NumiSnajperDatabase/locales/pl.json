@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "code": "pl",
+    "name": "Polski",
+    "dir": "ltr"
+  },
+  "app_title": "NumiSnajperDatabase",
+  "hello_heading": "Hello World — NumiSnajperDatabase",
+  "subtitle": "NumiSnajper na porcie 8185 (sieć lokalna LAN) • Wersja {version}",
+  "status_label": "Status kontenera",
+  "status_ok": "Działa (Hello World)",
+  "network_label": "Dostępność sieciowa",
+  "network_lan": "Tylko sieć lokalna LAN (pula 8185)",
+  "runtime_label": "Środowisko uruchomieniowe",
+  "port_label": "Port nasłuchu",
+  "hostname_label": "Hostname kontenera (do database_host w NumiSnajper)",
+  "cookies_label": "Polityka ciasteczek",
+  "cookies_none": "Brak ciasteczek (0 cookies)",
+  "note_title": "Pula portów lokalnych LAN:",
+  "note_body": "Interfejs webowy bazy jest dostępny bezpośrednio w sieci lokalnej (np. http://ha.local:8185) bez tunelowania. Ruch z zewnątrz (WAN) na porcie 8185 pozostaje zablokowany na routerze.",
+  "link_health": "/health (JSON)",
+  "lang_switcher_label": "Język interfejsu:",
+  "svg_logo_tagline": "BAZA DANYCH LAN • PORT 8185",
+  "svg_banner_title": "Kontener bazodanowy (Hello World)",
+  "svg_banner_sub": "Wyłącznie sieć LAN • Brak dostępu z internetu • Zero ciasteczek"
+}

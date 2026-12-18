@@ -1,25 +1,26 @@
 # NumiSnajperDatabase
 
-**Opis:** NumiSnajper on port 8085  
-**Wersjonowanie:** `YYYY.MM.DD.id`
+**Opis:** NumiSnajper on port 8185  
+**Wersjonowanie:** `YYYY.MM.DD.id` (aktualnie `2026.12.18.2`)
 
-## Aktualny stan (Hello World)
+## Aktualny stan (Hello World + i18n, port 8185 LAN)
 
-Obecna wersja to lekki kontener startowy (`Hello World`) na porcie `8085`, przygotowany jako miejsce pod docelowy silnik bazy danych (rekomendacja: **PostgreSQL 16**) oraz wizualny edytor bazy w stylu phpMyAdmin (rekomendacja: **Adminer** lub **pgAdmin** dostępny na porcie `8085`).
+Kontener startowy (`Hello World`) na porcie `8185` (pula portów sieci lokalnej LAN), przygotowany pod docelowy silnik bazy danych (**PostgreSQL 16**) oraz wizualny edytor webowy w stylu phpMyAdmin (**Adminer**) dostępny bezpośrednio w sieci lokalnej pod adresem `http://ha.local:8185` bez tunelowania.
 
 ## Bezpieczeństwo sieciowe
 
-- Kontener **nie może** być wystawiony na świat (brak wpisu w Cloudflare Tunnel, brak przekierowania portu na routerze).
-- W Home Assistant kontener komunikuje się z `NumiSnajper` po wewnętrznej sieci Supervisor (użyj nazwy hosta z zakładki **Informacje** dodatku `NumiSnajperDatabase`).
-- Na czystym Dockerze (Debian) port `8085` jest bindowany wyłącznie na `127.0.0.1` (dostęp do wizualnego edytora np. przez tunel SSH lub VPN/Tailscale).
+- Port `8185` należy do lokalnej puli portów – interfejs webowy jest bezpośrednio dostępny w sieci LAN (`http://ha.local:8185`).
+- Ruch przychodzący z internetu (WAN) na port `8185` pozostaje zablokowany na routerze (brak reguły `DSTNAT` i brak wpisu w Cloudflare).
 
 ## Konfiguracja opcji w Home Assistant
 
 | Opcja | Domyślna wartość | Opis |
 |---|---|---|
+| `default_language` | `"pl"` | Domyślny język interfejsu (fallback dla `Accept-Language`). |
 | `log_level` | `"info"` | Poziom logowania (`debug`, `info`, `warning`, `error`). |
 
 ## Endpointy diagnostyczne
 
-- `GET /` – strona startowa `Hello World` wraz z nazwą hosta kontenera.
-- `GET /health` – status usługi w formacie JSON (wykorzystywany również przez `NumiSnajper` do testu łączności).
+- `GET /` (oraz `/?lang=pl|en|de|fr|es|it`) – strona startowa `Hello World` wraz z nazwą hosta kontenera (bez ciasteczek).
+- `GET /health` – status usługi w formacie JSON.
+- `GET /assets/img/<lang>/<plik>` – zlokalizowane grafiki SVG.

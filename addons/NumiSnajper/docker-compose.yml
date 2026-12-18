@@ -10,8 +10,13 @@ services:
     environment:
       APP_PORT: "8084"
       DATABASE_HOST: "numisnajper-db"
-      DATABASE_PORT: "8085"
-      LOG_LEVEL: "info"
+      DATABASE_PORT: "8185"
+      # Adres e-mail superadmina oraz dozwolone adresy IP/CIDR (rozdzielone przecinkiem, np. "192.168.12.0/24,203.0.113.10")
+      SUPERADMIN_EMAIL: "${SUPERADMIN_EMAIL:-}"
+      SUPERADMIN_ALLOWED_IPS: "${SUPERADMIN_ALLOWED_IPS:-}"
+      DEFAULT_LANGUAGE: "${DEFAULT_LANGUAGE:-pl}"
+      TRUST_CLOUDFLARE_HEADERS: "${TRUST_CLOUDFLARE_HEADERS:-true}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
       TZ: "Europe/Warsaw"
     networks:
       - numisnajper_net

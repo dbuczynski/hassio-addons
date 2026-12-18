@@ -5,11 +5,13 @@ services:
       dockerfile: Dockerfile
     container_name: numisnajper-db
     restart: unless-stopped
-    # Baza danych i jej panel NIE są wystawiane publicznie — nasłuch wyłącznie na localhost hosta (oraz w wewnętrznej sieci Docker)
+    # Port 8185 należy do puli portów dostępnych wyłącznie w sieci lokalnej LAN (np. http://ha.local:8185).
+    # Router blokuje ruch z internetu na porcie 8185; w sieci LAN interfejs webowy jest dostępny bezpośrednio bez tunelowania.
     ports:
-      - "127.0.0.1:8085:8085"
+      - "8185:8185"
     environment:
-      APP_PORT: "8085"
+      APP_PORT: "8185"
+      DEFAULT_LANGUAGE: "pl"
       LOG_LEVEL: "info"
       TZ: "Europe/Warsaw"
     networks:

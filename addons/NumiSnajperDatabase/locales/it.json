@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "code": "it",
+    "name": "Italiano",
+    "dir": "ltr"
+  },
+  "app_title": "NumiSnajperDatabase",
+  "hello_heading": "Hello World — NumiSnajperDatabase",
+  "subtitle": "NumiSnajper sulla porta 8185 (solo rete locale LAN) • Versione {version}",
+  "status_label": "Stato del container",
+  "status_ok": "Attivo (Hello World)",
+  "network_label": "Visibilità di rete",
+  "network_lan": "Solo rete locale LAN (porta 8185)",
+  "runtime_label": "Ambiente di esecuzione",
+  "port_label": "Porta in ascolto",
+  "hostname_label": "Hostname del container (per database_host in NumiSnajper)",
+  "cookies_label": "Politica sui cookie",
+  "cookies_none": "Nessun cookie utilizzato (0 cookie)",
+  "note_title": "Intervallo porte locali LAN:",
+  "note_body": "L'interfaccia web del database è accessibile direttamente nella rete locale (es. http://ha.local:8185) senza tunneling. Il traffico esterno WAN sulla porta 8185 resta bloccato sul router.",
+  "link_health": "/health (JSON)",
+  "lang_switcher_label": "Lingua dell'interfaccia:",
+  "svg_logo_tagline": "DATABASE LAN • PORTA 8185",
+  "svg_banner_title": "Container Database (Hello World)",
+  "svg_banner_sub": "Solo rete LAN • Non esposto su Internet • Zero cookie"
+}

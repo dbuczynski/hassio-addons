@@ -1,7 +1,7 @@
 name: "NumiSnajperDatabase"
-version: "2026.12.18.1"
+version: "2026.12.18.2"
 slug: "numisnajper_database"
-description: "NumiSnajper on port 8085"
+description: "NumiSnajper on port 8185"
 url: "https://github.com/dbuczynski/hassio-addons/tree/main/addons/NumiSnajperDatabase"
 arch:
   - "aarch64"
@@ -9,12 +9,14 @@ arch:
 startup: "services"
 boot: "auto"
 ports:
-  8085/tcp: 8085
+  8185/tcp: 8185
 ports_description:
-  8085/tcp: "Port HTTP usługi/panelu NumiSnajperDatabase (tylko sieć lokalna – nie wystawiać publicznie!)"
+  8185/tcp: "Port HTTP usługi i panelu NumiSnajperDatabase (pula portów lokalnych LAN, np. http://ha.local:8185 – nie wystawiać publicznie!)"
 map:
   - "share:rw"
 options:
+  default_language: "pl"
   log_level: "info"
 schema:
+  default_language: "list(pl|en|de|fr|es|it)"
   log_level: "list(debug|info|warning|error)"

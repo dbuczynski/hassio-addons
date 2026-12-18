@@ -8,15 +8,18 @@ WORKDIR /app
 COPY requirements.txt /app/requirements.txt
 RUN if [ -s /app/requirements.txt ]; then pip install --no-cache-dir -r /app/requirements.txt; fi
 
+COPY locales /app/locales
+COPY static /app/static
 COPY app.py /app/app.py
 COPY run.sh /run.sh
 RUN sed -i 's/\r$//' /run.sh && chmod +x /run.sh
 
-ENV APP_PORT=8085 \
+ENV APP_PORT=8185 \
+    DEFAULT_LANGUAGE=pl \
     LOG_LEVEL=info \
     TZ=Europe/Warsaw
 
-EXPOSE 8085
+EXPOSE 8185
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
   CMD curl -fsS http://127.0.0.1:${APP_PORT}/health || exit 1

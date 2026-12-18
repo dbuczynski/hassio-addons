@@ -8,6 +8,24 @@ Wszystkie istotne zmiany w aplikacji **NumiSnajper** są dokumentowane w tym pli
 
 ---
 
+## [2026.12.18.2] - 2026-12-18
+
+### Dodano
+- **Wielojęzyczność (i18n) – 6 języków + grafiki per język:**
+  - Automatyczne wykrywanie języka przeglądarki (`Accept-Language`) z domyślnym językiem **polskim (`pl`)** oraz kompletem tłumaczeń w plikach `locales/{pl,en,de,fr,es,it}.json` (polski, angielski, niemiecki, francuski, hiszpański, włoski).
+  - Dynamiczne ładowanie grafik zależnie od języka (`/assets/img/<lang>/logo.svg`, `/assets/img/<lang>/banner.svg`) z automatycznym fallbackiem do domyślnego języka i katalogu `common`.
+  - Rozszerzalna struktura: dodanie kolejnego języka w przyszłości wymaga wyłącznie dodania nowego pliku `locales/<kod>.json` i folderu `static/img/<kod>/`.
+- **Konfiguracja Superadmina w HA i Dockerze:**
+  - Nowe opcje `superadmin_email` oraz `superadmin_allowed_ips` (obsługa pojedynczych adresów IP i masek CIDR) w `config.yaml`, `run.sh` oraz `docker-compose.yml`.
+  - Opcja `default_language` (domyślnie `pl`, przygotowana do zarządzania przez superadmina) oraz `trust_cloudflare_headers` (odczyt realnego IP klienta z `CF-Connecting-IP`).
+- **Architektura zero-cookie (`0 cookies`):** przełączanie języka i komunikacja bez żadnych nagłówków `Set-Cookie`.
+
+### Zmieniono
+- Domyślny port połączenia z `NumiSnajperDatabase` zmieniony z `8085` na **`8185`** (pula portów sieci lokalnej LAN).
+- Zaktualizowano `README.md` i `DOCS.md` pod topologię sieciową Cloudflare → Router DNAT `:8084` → `ha.local:8084`, kontrolę dostępu (konto oczekujące na akceptację), logowanie wielodostawcowe po adresie e-mail oraz szyfrowanie poświadczeń kluczem w RAM.
+
+---
+
 ## [2026.12.18.1] - 2026-12-18
 
 ### Dodano

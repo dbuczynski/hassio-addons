@@ -1,5 +1,5 @@
 name: "NumiSnajper"
-version: "2026.12.18.1"
+version: "2026.12.18.2"
 slug: "numisnajper"
 description: "NumiSnajper on port 8084"
 url: "https://github.com/dbuczynski/hassio-addons/tree/main/addons/NumiSnajper"
@@ -11,14 +11,23 @@ boot: "auto"
 ports:
   8084/tcp: 8084
 ports_description:
-  8084/tcp: "Port HTTP aplikacji NumiSnajper (docelowo wystawiony pod snajper.butch.ovh przez Cloudflare Tunnel)"
+  8084/tcp: "Port HTTP aplikacji NumiSnajper (ruch z Cloudflare -> router DNAT :8084 -> ha.local:8084)"
 map:
   - "share:rw"
 options:
   database_host: ""
-  database_port: 8085
+  database_port: 8185
+  superadmin_email: ""
+  superadmin_allowed_ips: []
+  default_language: "pl"
+  trust_cloudflare_headers: true
   log_level: "info"
 schema:
   database_host: "str?"
   database_port: "port?"
+  superadmin_email: "str?"
+  superadmin_allowed_ips:
+    - "str?"
+  default_language: "list(pl|en|de|fr|es|it)"
+  trust_cloudflare_headers: "bool?"
   log_level: "list(debug|info|warning|error)"

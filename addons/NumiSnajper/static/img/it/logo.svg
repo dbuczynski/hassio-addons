@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 72" width="420" height="72" role="img" aria-label="NumiSnajper (IT)">
+  <defs>
+    <linearGradient id="g_it" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="6" width="58" height="58" rx="14" fill="url(#g_it)"/>
+  <circle cx="31" cy="35" r="17" fill="none" stroke="#0f172a" stroke-width="3.5"/>
+  <circle cx="31" cy="35" r="5" fill="#0f172a"/>
+  <line x1="31" y1="12" x2="31" y2="23" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="31" y1="47" x2="31" y2="58" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="8" y1="35" x2="19" y2="35" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="43" y1="35" x2="54" y2="35" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <text x="74" y="36" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="800">NumiSnajper</text>
+  <text x="74" y="57" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.8">MOTORE D'ASTE • PORTA 8084</text>
+  <rect x="366" y="18" width="44" height="24" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="388" y="34" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">IT</text>
+</svg>
