@@ -1,0 +1,21 @@
+services:
+  numisnajper-db:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: numisnajper-db
+    restart: unless-stopped
+    # Baza danych i jej panel NIE są wystawiane publicznie — nasłuch wyłącznie na localhost hosta (oraz w wewnętrznej sieci Docker)
+    ports:
+      - "127.0.0.1:8085:8085"
+    environment:
+      APP_PORT: "8085"
+      LOG_LEVEL: "info"
+      TZ: "Europe/Warsaw"
+    networks:
+      - numisnajper_net
+
+networks:
+  numisnajper_net:
+    name: numisnajper_net
+    driver: bridge

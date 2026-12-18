@@ -1,0 +1,2 @@
+# Hello World build uses Python stdlib only for fast, reliable first installation.
+# Planned target dependencies: flask, authlib, psycopg[binary], sqlalchemy, requests, beautifulsoup4, gunicorn

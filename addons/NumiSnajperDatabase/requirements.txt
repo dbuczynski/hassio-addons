@@ -1,0 +1,2 @@
+# Hello World build uses Python stdlib only for fast, reliable first installation.
+# Target container will host the chosen database engine (recommended: PostgreSQL 16) + visual admin UI (Adminer / pgAdmin) on local-only port 8085.

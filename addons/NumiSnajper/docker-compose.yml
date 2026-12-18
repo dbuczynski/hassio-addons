@@ -1,0 +1,22 @@
+services:
+  numisnajper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: numisnajper
+    restart: unless-stopped
+    ports:
+      - "8084:8084"
+    environment:
+      APP_PORT: "8084"
+      DATABASE_HOST: "numisnajper-db"
+      DATABASE_PORT: "8085"
+      LOG_LEVEL: "info"
+      TZ: "Europe/Warsaw"
+    networks:
+      - numisnajper_net
+
+networks:
+  numisnajper_net:
+    name: numisnajper_net
+    driver: bridge

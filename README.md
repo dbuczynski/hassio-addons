@@ -6,6 +6,8 @@ Welcome to my Home Assistant repository.
 
 - **[Galeria Twarzy](galeria_twarzy/)**: A custom integration for Home Assistant to scrape and track castings from `galeriatwarzy.pl`.
 - **[Web server andrzejow.net](addons/andrzejow.net/)**: Home Assistant Add-on with Coin Label Generator, YouTube Wheel of Fortune, and Activity Logging.
+- **[NumiSnajper](addons/NumiSnajper/)**: NumiSnajper on port 8084 (wersjonowanie `YYYY.MM.DD.id`).
+- **[NumiSnajperDatabase](addons/NumiSnajperDatabase/)**: NumiSnajper on port 8085 – kontener bazodanowy (wersjonowanie `YYYY.MM.DD.id`, wyłącznie sieć prywatna).
 
 ## Installation
 
